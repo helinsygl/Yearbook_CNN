@@ -309,7 +309,7 @@ unfinished, and `NOT RUN` means it has not been verified.
 | R01 | README exact reproduction steps, requirements, fixed seeds, every reported number reproducible | CPU commands, pinned direct dependency versions, fixed seed, cached result fingerprints, and `validate_project.py` evidence checks are documented; a clean machine install was not tested | **PARTIAL — saved-artifact validation is runnable; clean environment check pending** |
 | R02 | Include CodeCarbon logs and results table | Run metadata and result tables are versioned; location-bearing CodeCarbon CSV ledgers are excluded from Git and must be retained separately for submission | **PARTIAL — include logs in the private submission bundle** |
 | R03 | Include weights of own final model or download link | Validation-selected final CNN checkpoint is available at `yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt` (0.49 MB) and is included in the updated review ZIP | **PASS** |
-| R04 | Submit one ZIP with required student-number/surname naming | Current `YearBook_AI_Review.zip` is a review bundle, not the final submission archive/name | **NOT READY — create final submission ZIP later** |
+
 
 **Code/results verdict excluding the two reports:** the saved validator passes;
 the selected own CNN meets both acceptance thresholds, and both standard
