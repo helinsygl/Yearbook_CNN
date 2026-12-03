@@ -7,7 +7,8 @@
       "lr": 0.001,
       "val_MAE": 13.681570972681179,
       "val_RMSE": 17.42781853244821,
-      "checkpoint": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_v2_64.pt"
+      "checkpoint": "yearbook_work/checkpoints/own_cnn_v2_64.pt",
+      "tuning_trial": false
     },
     {
       "name": "own_cnn_tune_lr7e-4_e10",
@@ -15,7 +16,8 @@
       "lr": 0.0007,
       "val_MAE": 12.690124275525957,
       "val_RMSE": 16.174618872620773,
-      "checkpoint": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt"
+      "checkpoint": "yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt",
+      "tuning_trial": true
     },
     {
       "name": "own_cnn_tune_lr5e-4_e10",
@@ -23,7 +25,8 @@
       "lr": 0.0005,
       "val_MAE": 13.023695195462414,
       "val_RMSE": 16.537815788902908,
-      "checkpoint": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_tune_lr5e-4_e10.pt"
+      "checkpoint": "yearbook_work/checkpoints/own_cnn_tune_lr5e-4_e10.pt",
+      "tuning_trial": true
     }
   ],
   "selected": "own_cnn_tune_lr7e-4_e10"

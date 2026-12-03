@@ -1,14 +1,153 @@
 {
-  "split": "original fixed yearbook-group test split",
+  "split": "original fixed yearbook-group test split (previously inspected during development)",
   "test_fingerprint": "6afe19c57dc7451c68db2de05f8da7ce",
-  "selected_checkpoint": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt",
+  "selected_checkpoint": "yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt",
   "selection_metric": "validation MAE",
   "own_MAE": 12.780656686415208,
   "mean_baseline_MAE": 23.312383076234003,
   "baseline_limit": 13.987429845740401,
   "baseline_rule_pass": true,
-  "best_standard_MAE": 24.61430819877642,
-  "standard_limit": 28.306454428592883,
+  "best_standard_MAE": 11.387721650202403,
+  "standard_limit": 13.095879897732763,
+  "standard_comparison_informative": true,
   "standard_rule_pass": true,
-  "overall_pass": true
+  "overall_pass": true,
+  "standard_model_reports": {
+    "resnet18": {
+      "validation": {
+        "n": 1349,
+        "MAE": 10.806644037945832,
+        "RMSE": 14.504219930125497,
+        "R2": 0.7072746647532456,
+        "checkpoint_sha256": "8d0d666f0a77a4016b35fbfbb129cf12300f2ecde677bb22973cf9c9369768a7",
+        "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_val"
+      },
+      "locked_test": {
+        "n": 1341,
+        "MAE": 11.387721650202403,
+        "RMSE": 15.279580879585774,
+        "R2": 0.6836438897962722,
+        "MedianAE": 8.934311628341675,
+        "bias": -1.7709485023913767,
+        "MAE_gender": {
+          "F": 10.681397704069969,
+          "M": 12.032582314289076
+        },
+        "MAE_era": {
+          "<1930": 13.95367761961754,
+          "1930-1960": 8.879570087893256,
+          "1960-1990": 11.007858942536746,
+          "1990+": 14.297923532682796
+        },
+        "split_md5": "6afe19c57dc7451c68db2de05f8da7ce",
+        "checkpoint_sha256": "8d0d666f0a77a4016b35fbfbb129cf12300f2ecde677bb22973cf9c9369768a7",
+        "checkpoint": "yearbook_work/checkpoints/resnet18_fullft_bb3e-05_head0p001_e8.pt",
+        "selection_metric": "validation MAE",
+        "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_locked_test_v1"
+      },
+      "profile": {
+        "params": 11177025,
+        "macs": 148859904,
+        "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_latency",
+        "ms_per_image": 4.118091666411297,
+        "mflops": 297.719808,
+        "file_mb": 44.787595,
+        "checkpoint_sha256": "8d0d666f0a77a4016b35fbfbb129cf12300f2ecde677bb22973cf9c9369768a7",
+        "inference_energy": {
+          "minimum_predictions_per_repeat": 20000,
+          "minimum_duration_seconds": 20,
+          "repeats": 3,
+          "repeat_measurements": [
+            {
+              "kwh": 0.0004942220516665042,
+              "predictions": 20000,
+              "duration_seconds": 103.48444954198203
+            },
+            {
+              "kwh": 0.0005166948014550493,
+              "predictions": 20000,
+              "duration_seconds": 104.72960558300838
+            },
+            {
+              "kwh": 0.0006339745602519784,
+              "predictions": 20000,
+              "duration_seconds": 105.40075208299095
+            }
+          ],
+          "median_kwh_per_1k": 2.5834740072752464e-05,
+          "measurement_input": "cycled, unaugmented test images; batch inference"
+        },
+        "profile_input": "cycled, unaugmented test images; batch inference"
+      },
+      "checkpoint": "yearbook_work/checkpoints/resnet18_fullft_bb3e-05_head0p001_e8.pt"
+    },
+    "mobilenet_v3_small": {
+      "validation": {
+        "n": 1349,
+        "MAE": 13.445438801021687,
+        "RMSE": 17.457773914382717,
+        "R2": 0.5759185374479365,
+        "checkpoint_sha256": "a1b1f804662a93c9ce315bcc3878de613652c86e14bd8231114dfcb489862903",
+        "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_val"
+      },
+      "locked_test": {
+        "n": 1341,
+        "MAE": 12.762727514259367,
+        "RMSE": 16.880440693195652,
+        "R2": 0.6138812384481515,
+        "MedianAE": 9.636925399303436,
+        "bias": -2.8125781436394526,
+        "MAE_gender": {
+          "F": 12.561232913599815,
+          "M": 12.946688347957103
+        },
+        "MAE_era": {
+          "<1930": 16.33555912862993,
+          "1930-1960": 10.473417830056158,
+          "1960-1990": 10.949339389801025,
+          "1990+": 17.007475204592527
+        },
+        "split_md5": "6afe19c57dc7451c68db2de05f8da7ce",
+        "checkpoint_sha256": "a1b1f804662a93c9ce315bcc3878de613652c86e14bd8231114dfcb489862903",
+        "checkpoint": "yearbook_work/checkpoints/mobilenet_v3_small_fullft_bb3e-05_head0p001_e8.pt",
+        "selection_metric": "validation MAE",
+        "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_locked_test_v1"
+      },
+      "profile": {
+        "params": 1518881,
+        "macs": 5983288,
+        "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_latency",
+        "ms_per_image": 22.64794723402398,
+        "mflops": 11.966576,
+        "file_mb": 6.210669,
+        "checkpoint_sha256": "a1b1f804662a93c9ce315bcc3878de613652c86e14bd8231114dfcb489862903",
+        "inference_energy": {
+          "minimum_predictions_per_repeat": 20000,
+          "minimum_duration_seconds": 20,
+          "repeats": 3,
+          "repeat_measurements": [
+            {
+              "kwh": 0.0006403471802404352,
+              "predictions": 20000,
+              "duration_seconds": 102.69927587499842
+            },
+            {
+              "kwh": 0.0004970194141590227,
+              "predictions": 20000,
+              "duration_seconds": 102.8198140829918
+            },
+            {
+              "kwh": 0.0008441510857222454,
+              "predictions": 20000,
+              "duration_seconds": 103.27272254097625
+            }
+          ],
+          "median_kwh_per_1k": 3.201735901202176e-05,
+          "measurement_input": "cycled, unaugmented test images; batch inference"
+        },
+        "profile_input": "cycled, unaugmented test images; batch inference"
+      },
+      "checkpoint": "yearbook_work/checkpoints/mobilenet_v3_small_fullft_bb3e-05_head0p001_e8.pt"
+    }
+  }
 }

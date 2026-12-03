@@ -118,7 +118,21 @@ def run_tracked(name, fn):
     tracker.start()
     try:
         info = fn()
-    finally:
+    except BaseException as error:
+        tracker.stop()
+        backup_file(os.path.join(LOG_DIR, "emissions.csv"))
+        failed_info = {
+            "project_name": name,
+            "status": "failed",
+            "error_type": type(error).__name__,
+            "error": str(error),
+        }
+        log_path = os.path.join(LOG_DIR, "runs.jsonl")
+        with open(log_path, "a") as f:
+            f.write(json.dumps(_jsonable(failed_info)) + "\n")
+        backup_file(log_path)
+        raise
+    else:
         tracker.stop()
         backup_file(os.path.join(LOG_DIR, "emissions.csv"))
     if info is None:

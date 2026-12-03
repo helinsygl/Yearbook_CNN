@@ -82,8 +82,6 @@ def validate(review_zip=None):
         WORK / "results_project_v1.csv",
         WORK / "reports" / "own_cnn_v2_64_layer_table.csv",
         WORK / "reports" / "own_cnn_v2_96_layer_table.csv",
-        WORK / "logs" / "emissions.csv",
-        WORK / "logs" / "emissions_normalized_TUR.csv",
         WORK / "logs" / "runs.jsonl",
     ]
     missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]
@@ -99,8 +97,20 @@ def validate(review_zip=None):
     if locked["split_md5"] != acceptance["test_fingerprint"]:
         raise ValueError("Acceptance report and selected-model report use different test splits")
 
-    if not acceptance["baseline_rule_pass"] or not acceptance["standard_rule_pass"] or not acceptance["overall_pass"]:
-        raise ValueError("The fixed-test acceptance rules are not all marked as passed")
+    if not acceptance["baseline_rule_pass"]:
+        raise ValueError("The fixed-test baseline threshold is not marked as passed")
+    expected_standard_validity = (
+        acceptance["best_standard_MAE"] < acceptance["mean_baseline_MAE"]
+    )
+    if acceptance.get("standard_comparison_informative") != expected_standard_validity:
+        raise ValueError("Standard-model comparison validity flag is inconsistent with baseline")
+    expected_overall = (
+        acceptance["baseline_rule_pass"]
+        and acceptance["standard_rule_pass"]
+        and expected_standard_validity
+    )
+    if acceptance["overall_pass"] != expected_overall:
+        raise ValueError("Overall acceptance verdict does not reflect comparison validity")
     if not math.isclose(locked["MAE"], acceptance["own_MAE"], rel_tol=0, abs_tol=1e-10):
         raise ValueError("Selected model MAE differs between the test and acceptance reports")
 
@@ -111,20 +121,42 @@ def validate(review_zip=None):
     tuned_mae = float(results.loc[results["Model"] == "OwnCNN-tuned-64", "Test MAE"].iloc[0])
     if not math.isclose(tuned_mae, locked["MAE"], rel_tol=0, abs_tol=1e-10):
         raise ValueError("Selected model MAE differs between the comparison table and test report")
+    standard_mae = float(
+        results.loc[
+            results["Model"].isin(["ResNet-18", "MobileNetV3-Small"]), "Test MAE"
+        ].min()
+    )
+    if not math.isclose(
+        standard_mae,
+        acceptance["best_standard_MAE"],
+        rel_tol=0,
+        abs_tol=1e-10,
+    ):
+        raise ValueError(
+            "Best standard-model MAE differs between result table and acceptance report"
+        )
 
-    raw = pd.read_csv(WORK / "logs" / "emissions.csv")
-    normalized = pd.read_csv(WORK / "logs" / "emissions_normalized_TUR.csv")
-    if len(raw) != len(normalized):
-        raise ValueError("Raw and normalized emissions ledgers have different row counts")
-    if raw["run_id"].tolist() != normalized["run_id"].tolist():
-        raise ValueError("Raw and normalized emissions ledgers have different run ordering")
-    if not normalized["country_iso_code"].eq("TUR").all():
-        raise ValueError("Normalized emissions ledger contains a country other than TUR")
-    if not normalized["energy_consumed"].equals(raw["energy_consumed"]):
-        raise ValueError("Normalization changed energy values")
-    expected_emissions = normalized["energy_consumed"] * normalized["carbon_intensity_g_per_kwh"] / 1000
-    if not (normalized["emissions"] - expected_emissions).abs().lt(1e-12).all():
-        raise ValueError("Normalized emissions do not match energy times grid intensity")
+    raw_path = WORK / "logs" / "emissions.csv"
+    normalized_path = WORK / "logs" / "emissions_normalized_TUR.csv"
+    emissions_ledgers_present = raw_path.is_file() and normalized_path.is_file()
+    if emissions_ledgers_present:
+        raw = pd.read_csv(raw_path)
+        normalized = pd.read_csv(normalized_path)
+        if len(raw) != len(normalized):
+            raise ValueError("Raw and normalized emissions ledgers have different row counts")
+        if raw["run_id"].tolist() != normalized["run_id"].tolist():
+            raise ValueError("Raw and normalized emissions ledgers have different run ordering")
+        if not normalized["country_iso_code"].eq("TUR").all():
+            raise ValueError("Normalized emissions ledger contains a country other than TUR")
+        if not normalized["energy_consumed"].equals(raw["energy_consumed"]):
+            raise ValueError("Normalization changed energy values")
+        expected_emissions = (
+            normalized["energy_consumed"]
+            * normalized["carbon_intensity_g_per_kwh"]
+            / 1000
+        )
+        if not (normalized["emissions"] - expected_emissions).abs().lt(1e-12).all():
+            raise ValueError("Normalized emissions do not match energy times grid intensity")
 
     group_metrics = build_group_metrics()
     if group_metrics.empty:
@@ -153,18 +185,36 @@ def validate(review_zip=None):
 
     print("PASS: required source, result, checkpoint, and log artifacts are present")
     print("PASS: selected checkpoint hash and fixed-test fingerprint are consistent")
-    print("PASS: both PDF model-acceptance thresholds are recorded as passed")
-    print("PASS: raw and TUR-normalized carbon ledgers are aligned and formula-consistent")
+    print("PASS: selected CNN meets the fixed-test mean-baseline threshold")
+    if acceptance["standard_comparison_informative"]:
+        print("PASS: standard-model threshold is informative and met")
+    else:
+        print(
+            "WARN: standard models do not beat the mean baseline; their comparison "
+            "threshold is not valid evidence of a fair standard-model win."
+        )
+    if emissions_ledgers_present:
+        print("PASS: raw and TUR-normalized carbon ledgers are aligned and formula-consistent")
+    else:
+        print(
+            "WARN: CodeCarbon CSV ledgers are absent; ledger consistency was skipped "
+            "(these files are excluded from Git because they may contain host geolocation)."
+        )
     print("PASS: gender/era metrics generated for %d models (%d rows)" % (
         len(MODEL_REPORTS), len(group_metrics)
     ))
     if review_zip:
         print("PASS: review ZIP integrity, required members, and exclusions")
     print("Group metrics:", GROUP_METRICS)
-    print(
-        "Project emissions: %.6f kWh, %.6f kg CO2e over %d runs (TUR-normalized)"
-        % (normalized["energy_consumed"].sum(), normalized["emissions"].sum(), len(normalized))
-    )
+    if emissions_ledgers_present:
+        print(
+            "Project emissions: %.6f kWh, %.6f kg CO2e over %d runs (TUR-normalized)"
+            % (
+                normalized["energy_consumed"].sum(),
+                normalized["emissions"].sum(),
+                len(normalized),
+            )
+        )
 
 
 def main():

@@ -1,4 +1,4 @@
-layer,out_shape,params,receptive_field,MACs
+layer,out_shape,params,receptive_field,Conv/Linear MACs
 stem.conv,"(1, 24, 64, 64)",216,3,884736
 stem.bn,"(1, 24, 64, 64)",48,3,0
 stem.relu,"(1, 24, 64, 64)",0,3,0

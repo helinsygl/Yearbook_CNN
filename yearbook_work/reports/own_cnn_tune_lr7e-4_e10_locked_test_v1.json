@@ -17,7 +17,7 @@
   },
   "split_md5": "6afe19c57dc7451c68db2de05f8da7ce",
   "checkpoint_sha256": "b374ca8c3787b106fae312e8943f8a537d4b8a01eb083750a19d79e0ca8f823e",
-  "checkpoint": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt",
+  "checkpoint": "yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt",
   "selection_metric": "validation MAE",
   "selected_by_validation": "own_cnn_tune_lr7e-4_e10",
   "project_name": "own_cnn_tune_lr7e-4_e10_locked_test_v1"

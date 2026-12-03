@@ -3,6 +3,9 @@
 
 import os
 import json
+import hashlib
+import inspect
+import time
 
 import numpy as np
 import pandas as pd
@@ -102,7 +105,18 @@ def predict_split(model, loader):
     gender = np.where(np.concatenate(genders) == 0, "F", "M")
     return unit_to_year(np.concatenate(trues)), unit_to_year(np.concatenate(preds)), gender
 
-def train_one(model, train_loader, val_loader, epochs, lr, patience, ckpt_path, train_mode=None, extra=None):
+def train_one(
+    model,
+    train_loader,
+    val_loader,
+    epochs,
+    lr,
+    patience,
+    ckpt_path,
+    train_mode=None,
+    extra=None,
+    lr_groups=None,
+):
     """AdamW + OneCycle + Huber. Early stop on validation MAE in years.
     The test set is not an argument of this function, so it cannot be used for tuning.
     """
@@ -110,14 +124,41 @@ def train_one(model, train_loader, val_loader, epochs, lr, patience, ckpt_path, 
     # larger errors become linear so one wildly wrong face does not dominate the step.
     # L1 would be the alternative ablation; we do not change the loss and the image size at once.
     criterion = nn.HuberLoss(delta=HUBER_DELTA_YEARS / YEAR_SPAN)
-    params = [p for p in model.parameters() if p.requires_grad]
+    if lr_groups is None:
+        params = [p for p in model.parameters() if p.requires_grad]
+        optimizer_groups = params
+        max_lrs = lr
+    else:
+        optimizer_groups = [
+            {
+                "params": [parameter for parameter in group["params"] if parameter.requires_grad],
+                "lr": group["lr"],
+            }
+            for group in lr_groups
+        ]
+        optimizer_groups = [
+            group for group in optimizer_groups if group["params"]
+        ]
+        if not optimizer_groups:
+            raise ValueError("lr_groups must contain trainable parameters")
+        grouped_ids = {
+            id(parameter)
+            for group in optimizer_groups
+            for parameter in group["params"]
+        }
+        trainable_ids = {
+            id(parameter) for parameter in model.parameters() if parameter.requires_grad
+        }
+        if grouped_ids != trainable_ids:
+            raise ValueError("lr_groups must cover each trainable parameter exactly once")
+        max_lrs = [group["lr"] for group in optimizer_groups]
     # AdamW: weight decay is applied to the weights themselves, not to Adam's moment buffers.
     # It is the regularizer that keeps a small net from memorising ~6k training faces.
-    opt = torch.optim.AdamW(params, lr=lr, weight_decay=WEIGHT_DECAY)
+    opt = torch.optim.AdamW(optimizer_groups, lr=lr, weight_decay=WEIGHT_DECAY)
     # OneCycle warms up, then anneals, inside a short epoch budget. A fixed lr would need a search
     # (more runs, more carbon). Cosine has no warmup, which is a rough first step for a new head.
     sched = torch.optim.lr_scheduler.OneCycleLR(
-        opt, max_lr=lr, epochs=epochs, steps_per_epoch=len(train_loader), pct_start=0.3,
+        opt, max_lr=max_lrs, epochs=epochs, steps_per_epoch=len(train_loader), pct_start=0.3,
     )
     set_seed(SEED)  # augmentation stream, not the weights (those already exist)
     best = float("inf")
@@ -170,6 +211,105 @@ def load_ckpt(path):
     except TypeError:
         return torch.load(path, map_location="cpu")
 
+def checkpoint_protocol_hash(
+    model, img_size, kind, epochs, lr, patience, train_mode=None, lr_group_rates=None
+):
+    sources = [train_one, YearbookDS.__getitem__, YearbookDS._augment, model.__class__]
+    if train_mode is not None:
+        sources.append(train_mode)
+    digest = hashlib.sha256()
+    for source in sources:
+        digest.update(inspect.getsource(source).encode("utf-8"))
+    settings = {
+        "seed": SEED,
+        "img_size": img_size,
+        "kind": kind,
+        "epochs": epochs,
+        "lr": lr,
+        "patience": patience,
+        "batch_size": BATCH,
+        "weight_decay": WEIGHT_DECAY,
+        "huber_delta_years": HUBER_DELTA_YEARS,
+        "year_min": YEAR_MIN,
+        "year_span": YEAR_SPAN,
+        "split_md5": split_fingerprint(),
+        "lr_group_rates": lr_group_rates,
+    }
+    digest.update(json.dumps(settings, sort_keys=True).encode("utf-8"))
+    return digest.hexdigest()
+
+def measure_inference_energy(
+    model_name, model, loader, predictions=20000, repeats=3, min_seconds=20
+):
+    if predictions < 1 or repeats < 1 or min_seconds <= 0:
+        raise ValueError("predictions, repeats, and min_seconds must be positive")
+    model.eval()
+    energy_per_1k = []
+    repeat_measurements = []
+    for repeat in range(1, repeats + 1):
+        run_name = "%s_inference_energy_rep%d" % (model_name, repeat)
+
+        def _measure():
+            count = 0
+            started = time.monotonic()
+            batches = iter(loader)
+            with torch.inference_mode():
+                while count < predictions or time.monotonic() - started < min_seconds:
+                    try:
+                        batch = next(batches)
+                    except StopIteration:
+                        batches = iter(loader)
+                        try:
+                            batch = next(batches)
+                        except StopIteration as error:
+                            raise ValueError("Inference energy loader is empty") from error
+                    inputs = batch[0]
+                    take = min(len(inputs), predictions - count)
+                    if take > 0:
+                        model(inputs[:take])
+                        count += take
+                    else:
+                        model(inputs)
+                        count += len(inputs)
+            return {
+                "predictions": count,
+                "duration_seconds": time.monotonic() - started,
+                "repeat": repeat,
+            }
+
+        measurement = run_tracked(run_name, _measure)
+        ledger_path = os.path.join(LOG_DIR, "emissions.csv")
+        if not os.path.isfile(ledger_path):
+            raise FileNotFoundError("CodeCarbon did not create " + ledger_path)
+        ledger = pd.read_csv(ledger_path)
+        energy_column = (
+            "energy_consumed"
+            if "energy_consumed" in ledger
+            else "energy_consumed_kwh"
+        )
+        matching = ledger.loc[ledger.project_name == run_name, energy_column]
+        if matching.empty:
+            raise RuntimeError("No CodeCarbon energy row found for " + run_name)
+        energy_kwh = float(matching.iloc[-1])
+        repeat_measurements.append(
+            {
+                "kwh": energy_kwh,
+                "predictions": measurement["predictions"],
+                "duration_seconds": measurement["duration_seconds"],
+            }
+        )
+        energy_per_1k.append(
+            energy_kwh * 1000.0 / measurement["predictions"]
+        )
+    return {
+        "minimum_predictions_per_repeat": predictions,
+        "minimum_duration_seconds": min_seconds,
+        "repeats": repeats,
+        "repeat_measurements": repeat_measurements,
+        "median_kwh_per_1k": float(np.median(energy_per_1k)),
+        "measurement_input": "cycled, unaugmented test images; batch inference",
+    }
+
 def fit_or_load(model, run_stem, img_size, kind, epochs, lr, patience, train_mode=None):
     """Train unless a checkpoint for this split and these hyperparameters already exists.
     The test loader is built only after training, and eval_test_once will not re-read the test set
@@ -178,6 +318,9 @@ def fit_or_load(model, run_stem, img_size, kind, epochs, lr, patience, train_mod
     meta, images = load_meta_and_images(img_size)
     ckpt_path = os.path.join(CKPT_DIR, run_stem + ".pt")
     fp = split_fingerprint()
+    protocol_hash = checkpoint_protocol_hash(
+        model, img_size, kind, epochs, lr, patience, train_mode
+    )
     loaded = False
     if USE_EXISTING_CKPT and os.path.isfile(ckpt_path):
         blob = load_ckpt(ckpt_path)
@@ -186,8 +329,10 @@ def fit_or_load(model, run_stem, img_size, kind, epochs, lr, patience, train_mod
             and blob.get("seed") == SEED
             and blob.get("epochs") == epochs
             and blob.get("lr") == lr
+            and blob.get("patience") == patience
             and blob.get("kind") == kind
             and blob.get("split_md5") == fp
+            and blob.get("protocol_sha256") == protocol_hash
         )
         if same:
             model.load_state_dict(blob["state_dict"])
@@ -200,7 +345,8 @@ def fit_or_load(model, run_stem, img_size, kind, epochs, lr, patience, train_mod
         val_loader = make_loader(meta, images, "val", False, kind)
         extra = {
             "img_size": img_size, "seed": SEED, "epochs": epochs, "lr": lr,
-            "kind": kind, "split_md5": fp, "run_stem": run_stem,
+            "patience": patience, "kind": kind, "split_md5": fp,
+            "protocol_sha256": protocol_hash, "run_stem": run_stem,
         }
         def _train():
             return train_one(
@@ -209,24 +355,27 @@ def fit_or_load(model, run_stem, img_size, kind, epochs, lr, patience, train_mod
             )
         run_tracked(run_stem + "_train", _train)
         model.load_state_dict(load_ckpt(ckpt_path)["state_dict"])
+    checkpoint_hash = hashlib.sha256(open(ckpt_path, "rb").read()).hexdigest()
     test_loader = make_loader(meta, images, "test", False, kind)
-    return eval_test_once(run_stem + "_test", model, test_loader)
+    return eval_test_once(run_stem + "_test", model, test_loader, checkpoint_hash)
 
-def eval_test_once(run_name, model, loader):
+def eval_test_once(run_name, model, loader, checkpoint_hash):
     """One test evaluation per saved model. A repeat with the same split reloads the stored report."""
     report_path = os.path.join(REPORT_DIR, run_name + ".json")
     fp = split_fingerprint()
     if USE_EXISTING_CKPT and os.path.isfile(report_path):
         old = json.load(open(report_path))
-        if old.get("split_md5") == fp:
+        if old.get("split_md5") == fp and old.get("checkpoint_sha256") == checkpoint_hash:
             print(run_name, "already evaluated on this split; test set not read again")
             print({k: old[k] for k in ("MAE", "RMSE", "R2", "MedianAE")})
             return old
+        print(run_name, "saved report does not match the current checkpoint; reevaluating.")
 
     def _run():
         y_true, y_pred, gender = predict_split(model, loader)
         report, _ = evaluate_all(y_true, y_pred, gender, run_name)
         report["split_md5"] = fp
+        report["checkpoint_sha256"] = checkpoint_hash
         return report
 
     info = run_tracked(run_name, _run)

@@ -31,7 +31,7 @@ def main():
         "--data-dir",
         type=Path,
         default=PROJECT_DIR / "faces_aligned_small_mirrored_co_aligned_cropped_cleaned",
-        help="Dataset directory containing F/ and M/ (default: bundled dataset)",
+        help="Dataset directory containing F/ and M/ (default: expected project-local dataset folder)",
     )
     parser.add_argument(
         "--threads",

@@ -20,13 +20,13 @@ EMISSIONS = (
 )
 RUNS = os.path.join(LOG_DIR, "runs.jsonl")
 
-# name, train-run id, complexity-run id, latency-run id, pred1000-run id, test report file
+# name, train-run id, complexity-run id, latency-run id, profile report, test report file
 MODELS = [
-    ("MeanBaseline", "baseline_eval", "baseline_complexity", "baseline_latency", "baseline_pred1000", "baseline_eval.json"),
-    ("OwnCNN-v2-64-Huber", "own_cnn_v2_64_train", "own_cnn_v2_64_complexity", "own_cnn_v2_64_latency", "own_cnn_v2_64_pred1000", "own_cnn_v2_64_test.json"),
-    ("OwnCNN-v2-96-Huber", "own_cnn_v2_96_train", "own_cnn_v2_96_complexity", "own_cnn_v2_96_latency", "own_cnn_v2_96_pred1000", "own_cnn_v2_96_test.json"),
-    ("ResNet-18", "resnet18_train", "resnet18_complexity", "resnet18_latency", "resnet18_pred1000", "resnet18_test.json"),
-    ("MobileNetV3-Small", "mobilenet_v3_small_train", "mobilenet_v3_small_complexity", "mobilenet_v3_small_latency", "mobilenet_v3_small_pred1000", "mobilenet_v3_small_test.json"),
+    ("MeanBaseline", "baseline_eval", "baseline_complexity", "baseline_latency", None, "baseline_eval.json"),
+    ("OwnCNN-v2-64-Huber", "own_cnn_v2_64_train", "own_cnn_v2_64_complexity", "own_cnn_v2_64_latency", "own_cnn_v2_64_profile_v1.json", "own_cnn_v2_64_test.json"),
+    ("OwnCNN-v2-96-Huber", "own_cnn_v2_96_train", "own_cnn_v2_96_complexity", "own_cnn_v2_96_latency", "own_cnn_v2_96_profile_v1.json", "own_cnn_v2_96_test.json"),
+    ("ResNet-18", "resnet18_train", "resnet18_complexity", "resnet18_latency", "resnet18_profile_v1.json", "resnet18_test.json"),
+    ("MobileNetV3-Small", "mobilenet_v3_small_train", "mobilenet_v3_small_complexity", "mobilenet_v3_small_latency", "mobilenet_v3_small_profile_v1.json", "mobilenet_v3_small_test.json"),
 ]
 
 emis = pd.read_csv(EMISSIONS)
@@ -54,26 +54,40 @@ def last_emission(project_name):
     return float(row[energy_col]), float(row[co2_col])
 
 rows = []
-for label, train_name, comp_name, lat_name, pred_name, report_name in MODELS:
+for label, train_name, comp_name, lat_name, profile_name, report_name in MODELS:
     report_path = os.path.join(REPORT_DIR, report_name)
     report = json.load(open(report_path)) if os.path.isfile(report_path) else {}
     comp = last_run.get(comp_name, {})
     lat = last_run.get(lat_name, {})
+    profile = {}
+    if profile_name:
+        profile_path = os.path.join(REPORT_DIR, profile_name)
+        if os.path.isfile(profile_path):
+            with open(profile_path, encoding="utf-8") as source:
+                profile = json.load(source)
     train_kwh, train_kg = last_emission(train_name)
-    pred_kwh, _ = last_emission(pred_name)
+    if profile_name and not profile.get("inference_energy"):
+        raise FileNotFoundError(
+            "Run profile stage before building results; missing inference energy in "
+            + os.path.join(REPORT_DIR, profile_name)
+        )
     rows.append({
         "Model": label,
-        "Params": comp.get("params", np.nan),
-        "MFLOPs/img": comp.get("mflops", np.nan),
+        "Params": profile.get("params", comp.get("params", np.nan)),
+        "MFLOPs/img": profile.get("mflops", comp.get("mflops", np.nan)),
         "Test MAE": report.get("MAE", np.nan),
         "RMSE": report.get("RMSE", np.nan),
         "R2": report.get("R2", np.nan),
         "Train kWh": train_kwh,
         "Train kgCO2eq": train_kg,
         "Project kgCO2eq": project_kg,
-        "ms/img": lat.get("ms_per_image", np.nan),
-        "kWh_per_1k": pred_kwh,   # energy of the tracked 1,000-prediction run; extra column
-        "File_MB": comp.get("file_mb", np.nan),
+        "ms/img": profile.get("ms_per_image", lat.get("ms_per_image", np.nan)),
+        "kWh_per_1k": (
+            profile["inference_energy"]["median_kwh_per_1k"]
+            if profile_name
+            else 0.0
+        ),
+        "File_MB": profile.get("file_mb", comp.get("file_mb", np.nan)),
     })
 
 results = pd.DataFrame(rows)
@@ -82,20 +96,30 @@ results.to_csv(results_path, index=False)
 backup_file(results_path)
 print(results.to_string(index=False))
 
-own = results.loc[results.Model == "OwnCNN-v2-64-Huber"].iloc[0]
-std = results[results.Model.isin(["ResNet-18", "MobileNetV3-Small"])]
-base = results.loc[results.Model == "MeanBaseline"].iloc[0]
-mae_own = float(own["Test MAE"])
-mae_std = float(std["Test MAE"].min())
-mae_base = float(base["Test MAE"])
-rule_std = mae_own <= 1.15 * mae_std
-rule_base = mae_own <= 0.6 * mae_base
-print("best standard MAE %.3f  (1.15× = %.3f)  own 64 MAE %.3f  ->  %s" % (
-    mae_std, 1.15 * mae_std, mae_own, "PASS" if rule_std else "FAIL"))
-print("0.6 × baseline MAE %.3f  own 64 MAE %.3f  ->  %s" % (
-    0.6 * mae_base, mae_own, "PASS" if rule_base else "FAIL"))
-print("ACCEPTANCE RULE:", "MET" if (rule_std and rule_base) else "NOT MET")
-print("The 96px row is the ablation. It is not allowed to replace OwnCNN-64 after seeing these numbers.")
+acceptance_path = os.path.join(REPORT_DIR, "acceptance_project_v1.json")
+if os.path.isfile(acceptance_path):
+    with open(acceptance_path, encoding="utf-8") as source:
+        acceptance = json.load(source)
+    if not acceptance.get("standard_comparison_informative", True):
+        print(
+            "The standard-model check is not informative: neither standard model "
+            "beats the training-mean baseline."
+        )
+    print(
+        "Validation-selected final CNN acceptance (separate locked-test report):",
+        "MET" if acceptance.get("overall_pass") else "NOT FULLY MET",
+        "MAE %.3f; baseline rule %s; numerical standard threshold %s"
+        % (
+            acceptance["own_MAE"],
+            "PASS" if acceptance["baseline_rule_pass"] else "FAIL",
+            "PASS" if acceptance["standard_rule_pass"] else "FAIL",
+        ),
+    )
+else:
+    print(
+        "The v2 64px row is a baseline/ablation experiment, not the selected tuned model. "
+        "Run tune_validation.py --evaluate-locked-test for the final acceptance check."
+    )
 
 # Pareto: a point is on the front when no other point is both at least as accurate and at least as cheap,
 # and strictly better on one of the two. We minimize test MAE and training kg CO2.
@@ -120,12 +144,12 @@ for _, r in results.iterrows():
     ax.annotate(r["Model"], (max(r["Train kgCO2eq"], 1e-9), r["Test MAE"]), fontsize=8, xytext=(4, 4),
                 textcoords="offset points")
 ax.set_xscale("log")
-ax.set_xlabel("training kg CO2eq (log)")
+ax.set_xlabel("per-model training kg CO2eq (log; search cost reported separately)")
 ax.set_ylabel("test MAE (years)")
 ax.set_title("Test MAE vs training CO2")
 ax.legend()
 fig.tight_layout()
-plot_path = os.path.join(WORK_DIR, "mae_vs_co2.png")
+plot_path = os.path.join(WORK_DIR, "mae_vs_co2_base_pipeline_legacy.png")
 fig.savefig(plot_path, dpi=120)
 backup_file(plot_path)
 print("saved", plot_path)

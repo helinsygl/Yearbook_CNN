@@ -102,7 +102,7 @@ def _out_hw(height, width, kernel, stride, padding):
 
 
 def layer_table(model, img_size):
-    """Calculate layer shapes, trainable parameters, receptive fields and MACs."""
+    """Calculate layer shapes, trainable parameters, receptive fields and Conv/Linear MACs."""
     rows = []
     height = width = img_size
     channels = 1
@@ -226,7 +226,14 @@ def layer_table(model, img_size):
         raise RuntimeError("layer table params %d != model params %d" % (total_params, numel))
 
     table = __import__("pandas").DataFrame(
-        rows, columns=["layer", "out_shape", "params", "receptive_field", "MACs"]
+        rows,
+        columns=[
+            "layer",
+            "out_shape",
+            "params",
+            "receptive_field",
+            "Conv/Linear MACs",
+        ],
     )
     table.to_csv(
         os.path.join(REPORT_DIR, "own_cnn_v2_%d_layer_table.csv" % img_size),
@@ -247,7 +254,10 @@ def layer_table(model, img_size):
     )
     if int(thop_params) != numel:
         raise RuntimeError("thop param count disagrees with model parameters")
-    print("thop MACs per image: %d" % int(thop_macs))
+    print(
+        "THOP MACs per image: %d (includes additional supported non-Conv/Linear ops)"
+        % int(thop_macs)
+    )
     return {
         "params": int(numel),
         "macs": int(total_macs),
@@ -257,16 +267,16 @@ def layer_table(model, img_size):
     }
 
 
-def _complexity():
-    set_seed(SEED)
-    return layer_table(YearbookCNN(), IMG_SIZE)
+if __name__ == "__main__":
+    def _complexity():
+        set_seed(SEED)
+        return layer_table(YearbookCNN(), IMG_SIZE)
 
+    complexity_info = run_tracked("own_cnn_v2_64_layer_table", _complexity)
+    print(complexity_info)
 
-complexity_info = run_tracked("own_cnn_v2_64_layer_table", _complexity)
-print(complexity_info)
-
-ablation_complexity_info = run_tracked(
-    "own_cnn_v2_96_layer_table",
-    lambda: layer_table(YearbookCNN(), ABLATION_IMG_SIZE),
-)
-print(ablation_complexity_info)
+    ablation_complexity_info = run_tracked(
+        "own_cnn_v2_96_layer_table",
+        lambda: layer_table(YearbookCNN(), ABLATION_IMG_SIZE),
+    )
+    print(ablation_complexity_info)

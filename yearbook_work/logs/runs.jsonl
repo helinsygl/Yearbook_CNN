@@ -117,3 +117,39 @@
 {"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
 {"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
 {"params": 116233, "macs": 213479488, "thop_macs": 218235008, "mflops": 426.958976, "img_size": 96, "project_name": "own_cnn_v2_96_layer_table"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"params": 116233, "macs": 213479488, "thop_macs": 218235008, "mflops": 426.958976, "img_size": 96, "project_name": "own_cnn_v2_96_layer_table"}
+{"predictions": 20000, "duration_seconds": 43.815866541001014, "repeat": 1, "project_name": "own_cnn_tune_lr7e-4_e10_locked_test_v1_inference_energy_rep1"}
+{"predictions": 20000, "duration_seconds": 41.533848666993435, "repeat": 2, "project_name": "own_cnn_tune_lr7e-4_e10_locked_test_v1_inference_energy_rep2"}
+{"predictions": 20000, "duration_seconds": 43.069083249982214, "repeat": 3, "project_name": "own_cnn_tune_lr7e-4_e10_locked_test_v1_inference_energy_rep3"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"best_val_mae": 12.642347862288146, "epochs_ran": 8, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/resnet18_fullft_bb1e-05_head0p0005_e8.pt", "project_name": "resnet18_fullft_bb1e-05_head0p0005_e8_train"}
+{"n": 1349, "MAE": 12.642347862288146, "RMSE": 16.544117670161448, "R2": 0.6191457731524597, "checkpoint_sha256": "5ed6a93efd172bec145a9586c9df4b7f7b4fee4ae048fd5621b540d7778385d1", "project_name": "resnet18_fullft_bb1e-05_head0p0005_e8_val"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"n": 1349, "MAE": 12.642347862288146, "RMSE": 16.544117670161448, "R2": 0.6191457731524597, "checkpoint_sha256": "5ed6a93efd172bec145a9586c9df4b7f7b4fee4ae048fd5621b540d7778385d1", "project_name": "resnet18_fullft_bb1e-05_head0p0005_e8_val"}
+{"best_val_mae": 10.806644037945832, "epochs_ran": 8, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/resnet18_fullft_bb3e-05_head0p001_e8.pt", "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_train"}
+{"n": 1349, "MAE": 10.806644037945832, "RMSE": 14.504219930125497, "R2": 0.7072746647532456, "checkpoint_sha256": "8d0d666f0a77a4016b35fbfbb129cf12300f2ecde677bb22973cf9c9369768a7", "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_val"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"n": 1349, "MAE": 12.642347862288146, "RMSE": 16.544117670161448, "R2": 0.6191457731524597, "checkpoint_sha256": "5ed6a93efd172bec145a9586c9df4b7f7b4fee4ae048fd5621b540d7778385d1", "project_name": "resnet18_fullft_bb1e-05_head0p0005_e8_val"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"n": 1349, "MAE": 12.642347862288146, "RMSE": 16.544117670161448, "R2": 0.6191457731524597, "checkpoint_sha256": "5ed6a93efd172bec145a9586c9df4b7f7b4fee4ae048fd5621b540d7778385d1", "project_name": "resnet18_fullft_bb1e-05_head0p0005_e8_val"}
+{"n": 1349, "MAE": 10.806644037945832, "RMSE": 14.504219930125497, "R2": 0.7072746647532456, "checkpoint_sha256": "8d0d666f0a77a4016b35fbfbb129cf12300f2ecde677bb22973cf9c9369768a7", "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_val"}
+{"best_val_mae": 14.319592267313517, "epochs_ran": 8, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/mobilenet_v3_small_fullft_bb1e-05_head0p0005_e8.pt", "project_name": "mobilenet_v3_small_fullft_bb1e-05_head0p0005_e8_train"}
+{"n": 1349, "MAE": 14.319592267313517, "RMSE": 18.39380322451294, "R2": 0.5292236564744159, "checkpoint_sha256": "fc8389f8ddbcc4db22b6963b6645817a5688219b38e2fe7b6060b47afe751bfe", "project_name": "mobilenet_v3_small_fullft_bb1e-05_head0p0005_e8_val"}
+{"best_val_mae": 13.445438801021687, "epochs_ran": 8, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/mobilenet_v3_small_fullft_bb3e-05_head0p001_e8.pt", "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_train"}
+{"n": 1349, "MAE": 13.445438801021687, "RMSE": 17.457773914382717, "R2": 0.5759185374479365, "checkpoint_sha256": "a1b1f804662a93c9ce315bcc3878de613652c86e14bd8231114dfcb489862903", "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_val"}
+{"n": 1341, "MAE": 11.387721650202403, "RMSE": 15.279580879585774, "R2": 0.6836438897962722, "MedianAE": 8.934311628341675, "bias": -1.7709485023913767, "MAE_gender": {"F": 10.681397704069969, "M": 12.032582314289076}, "MAE_era": {"<1930": 13.95367761961754, "1930-1960": 8.879570087893256, "1960-1990": 11.007858942536746, "1990+": 14.297923532682796}, "split_md5": "6afe19c57dc7451c68db2de05f8da7ce", "checkpoint_sha256": "8d0d666f0a77a4016b35fbfbb129cf12300f2ecde677bb22973cf9c9369768a7", "checkpoint": "yearbook_work/checkpoints/resnet18_fullft_bb3e-05_head0p001_e8.pt", "selection_metric": "validation MAE", "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_locked_test_v1"}
+{"params": 11177025, "macs": 148859904, "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_complexity"}
+{"ms_per_image": 4.118091666411297, "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_latency"}
+{"predictions": 20000, "duration_seconds": 103.48444954198203, "repeat": 1, "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_inference_energy_rep1"}
+{"predictions": 20000, "duration_seconds": 104.72960558300838, "repeat": 2, "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_inference_energy_rep2"}
+{"predictions": 20000, "duration_seconds": 105.40075208299095, "repeat": 3, "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_inference_energy_rep3"}
+{"n": 1341, "MAE": 12.762727514259367, "RMSE": 16.880440693195652, "R2": 0.6138812384481515, "MedianAE": 9.636925399303436, "bias": -2.8125781436394526, "MAE_gender": {"F": 12.561232913599815, "M": 12.946688347957103}, "MAE_era": {"<1930": 16.33555912862993, "1930-1960": 10.473417830056158, "1960-1990": 10.949339389801025, "1990+": 17.007475204592527}, "split_md5": "6afe19c57dc7451c68db2de05f8da7ce", "checkpoint_sha256": "a1b1f804662a93c9ce315bcc3878de613652c86e14bd8231114dfcb489862903", "checkpoint": "yearbook_work/checkpoints/mobilenet_v3_small_fullft_bb3e-05_head0p001_e8.pt", "selection_metric": "validation MAE", "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_locked_test_v1"}
+{"params": 1518881, "macs": 5983288, "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_complexity"}
+{"ms_per_image": 22.64794723402398, "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_latency"}
+{"predictions": 20000, "duration_seconds": 102.69927587499842, "repeat": 1, "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_inference_energy_rep1"}
+{"predictions": 20000, "duration_seconds": 102.8198140829918, "repeat": 2, "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_inference_energy_rep2"}
+{"predictions": 20000, "duration_seconds": 103.27272254097625, "repeat": 3, "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_inference_energy_rep3"}

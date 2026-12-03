@@ -1,0 +1,34 @@
+{
+  "params": 1518881,
+  "macs": 5983288,
+  "project_name": "mobilenet_v3_small_fullft_bb3e-05_head0p001_e8_latency",
+  "ms_per_image": 22.64794723402398,
+  "mflops": 11.966576,
+  "file_mb": 6.210669,
+  "checkpoint_sha256": "a1b1f804662a93c9ce315bcc3878de613652c86e14bd8231114dfcb489862903",
+  "inference_energy": {
+    "minimum_predictions_per_repeat": 20000,
+    "minimum_duration_seconds": 20,
+    "repeats": 3,
+    "repeat_measurements": [
+      {
+        "kwh": 0.0006403471802404352,
+        "predictions": 20000,
+        "duration_seconds": 102.69927587499842
+      },
+      {
+        "kwh": 0.0004970194141590227,
+        "predictions": 20000,
+        "duration_seconds": 102.8198140829918
+      },
+      {
+        "kwh": 0.0008441510857222454,
+        "predictions": 20000,
+        "duration_seconds": 103.27272254097625
+      }
+    ],
+    "median_kwh_per_1k": 3.201735901202176e-05,
+    "measurement_input": "cycled, unaugmented test images; batch inference"
+  },
+  "profile_input": "cycled, unaugmented test images; batch inference"
+}

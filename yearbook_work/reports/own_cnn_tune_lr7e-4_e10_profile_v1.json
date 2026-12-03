@@ -6,5 +6,29 @@
   "project_name": "own_cnn_tune_lr7e-4_e10_locked_test_v1_latency",
   "ms_per_image": 1.4179027668433264,
   "checkpoint_sha256": "b374ca8c3787b106fae312e8943f8a537d4b8a01eb083750a19d79e0ca8f823e",
-  "profile_input": "one 64x64 grayscale image"
+  "profile_input": "cycled, unaugmented test images; batch inference",
+  "inference_energy": {
+    "minimum_predictions_per_repeat": 20000,
+    "minimum_duration_seconds": 20,
+    "repeats": 3,
+    "repeat_measurements": [
+      {
+        "kwh": 0.00019017508355241363,
+        "predictions": 20000,
+        "duration_seconds": 43.815866541001014
+      },
+      {
+        "kwh": 0.0001618752933927345,
+        "predictions": 20000,
+        "duration_seconds": 41.533848666993435
+      },
+      {
+        "kwh": 0.00018296947493413477,
+        "predictions": 20000,
+        "duration_seconds": 43.069083249982214
+      }
+    ],
+    "median_kwh_per_1k": 9.148473746706738e-06,
+    "measurement_input": "cycled, unaugmented test images; batch inference"
+  }
 }

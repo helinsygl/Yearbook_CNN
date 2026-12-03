@@ -1,0 +1,34 @@
+{
+  "params": 11177025,
+  "macs": 148859904,
+  "project_name": "resnet18_fullft_bb3e-05_head0p001_e8_latency",
+  "ms_per_image": 4.118091666411297,
+  "mflops": 297.719808,
+  "file_mb": 44.787595,
+  "checkpoint_sha256": "8d0d666f0a77a4016b35fbfbb129cf12300f2ecde677bb22973cf9c9369768a7",
+  "inference_energy": {
+    "minimum_predictions_per_repeat": 20000,
+    "minimum_duration_seconds": 20,
+    "repeats": 3,
+    "repeat_measurements": [
+      {
+        "kwh": 0.0004942220516665042,
+        "predictions": 20000,
+        "duration_seconds": 103.48444954198203
+      },
+      {
+        "kwh": 0.0005166948014550493,
+        "predictions": 20000,
+        "duration_seconds": 104.72960558300838
+      },
+      {
+        "kwh": 0.0006339745602519784,
+        "predictions": 20000,
+        "duration_seconds": 105.40075208299095
+      }
+    ],
+    "median_kwh_per_1k": 2.5834740072752464e-05,
+    "measurement_input": "cycled, unaugmented test images; batch inference"
+  },
+  "profile_input": "cycled, unaugmented test images; batch inference"
+}
