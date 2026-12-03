@@ -1,0 +1,119 @@
+{"reused": false, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"n": 1341, "MAE": 23.312383076234003, "RMSE": 27.167809095426378, "R2": -0.0001441075891694954, "MedianAE": 22.970681458003128, "bias": -0.32611197972990796, "MAE_gender": {"F": 23.224536945324882, "M": 23.39258496465317}, "MAE_era": {"<1930": 45.81068145800313, "1930-1960": 23.69214264521774, "1960-1990": 8.705428796792821, "1990+": 34.22109936391468}, "train_mean_year": 1967.9706814580031, "split_md5": "6afe19c57dc7451c68db2de05f8da7ce", "project_name": "baseline_eval"}
+{"params": 134881, "macs": 35405888, "thop_macs": 36425856, "mflops": 70.811776, "img_size": 64, "project_name": "own_cnn_64_layer_table"}
+{"best_val_mae": 11.957320338906271, "epochs_ran": 6, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_64.pt", "project_name": "own_cnn_64_train"}
+{"n": 1341, "MAE": 12.202302083523081, "RMSE": 16.366581180323, "R2": 0.6370312117045658, "MedianAE": 9.277451992034912, "bias": -2.079823150280738, "MAE_gender": {"F": 11.829864787438419, "M": 12.54233042802263}, "MAE_era": {"<1930": 18.123534423127335, "1930-1960": 9.354669730005593, "1960-1990": 9.533432245254517, "1990+": 17.59138463749442}, "split_md5": "6afe19c57dc7451c68db2de05f8da7ce", "project_name": "own_cnn_64_test"}
+{"best_val_mae": 23.120317534037525, "epochs_ran": 2, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/resnet18.pt", "project_name": "resnet18_train"}
+{"n": 1341, "MAE": 24.61430819877642, "RMSE": 32.74289309641367, "R2": -0.45273849252226217, "MedianAE": 18.64636194705963, "bias": -2.055209428422003, "MAE_gender": {"F": 26.81196351709077, "M": 22.607889648532222}, "MAE_era": {"<1930": 41.78872024340247, "1930-1960": 23.28033544606176, "1960-1990": 22.04132296407924, "1990+": 24.59196497075433}, "split_md5": "6afe19c57dc7451c68db2de05f8da7ce", "project_name": "resnet18_test"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 134881, "macs": 35405888, "thop_macs": 36425856, "mflops": 70.811776, "img_size": 64, "project_name": "own_cnn_64_layer_table"}
+{"best_val_mae": 33.173779825415544, "epochs_ran": 2, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/mobilenet_v3_small.pt", "project_name": "mobilenet_v3_small_train"}
+{"n": 1341, "MAE": 34.05876557603978, "RMSE": 43.102968699615644, "R2": -1.5174897428076428, "MedianAE": 28.38324737548828, "bias": -7.347234124455276, "MAE_gender": {"F": 34.56111168659991, "M": 33.600132893074765}, "MAE_era": {"<1930": 35.63888955788995, "1930-1960": 29.821301437657453, "1960-1990": 34.08099006905275, "1990+": 38.91441408700721}, "split_md5": "6afe19c57dc7451c68db2de05f8da7ce", "project_name": "mobilenet_v3_small_test"}
+{"best_val_mae": 16.500663183121393, "epochs_ran": 3, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_96.pt", "project_name": "own_cnn_96_train"}
+{"n": 1341, "MAE": 17.131328319593162, "RMSE": 21.821231551963862, "R2": 0.35477400030366846, "MedianAE": 14.373422741889954, "bias": -5.40190775437443, "MAE_gender": {"F": 17.135206052230206, "M": 17.12778802160785}, "MAE_era": {"<1930": 22.45221608247861, "1930-1960": 12.373161943205472, "1960-1990": 13.099102525150075, "1990+": 26.93523115040951}, "split_md5": "6afe19c57dc7451c68db2de05f8da7ce", "project_name": "own_cnn_96_test"}
+{"params": 0, "macs": 0, "mflops": 0.0, "file_mb": 0.0, "project_name": "baseline_complexity"}
+{"ms_per_image": 4.73749969387427e-05, "sink": 1967970.6814580122, "project_name": "baseline_latency"}
+{"predictions": 1000, "sink": 1967970.6814580122, "project_name": "baseline_pred1000"}
+{"params": 134881, "macs": 36425856, "mflops": 72.851712, "file_mb": 0.556405, "project_name": "own_cnn_64_complexity"}
+{"ms_per_image": 0.957290266524069, "project_name": "own_cnn_64_latency"}
+{"predictions": 1000, "project_name": "own_cnn_64_pred1000"}
+{"params": 134881, "macs": 81958016, "mflops": 163.916032, "file_mb": 0.556405, "project_name": "own_cnn_96_complexity"}
+{"ms_per_image": 1.515584699518513, "project_name": "own_cnn_96_latency"}
+{"predictions": 1000, "project_name": "own_cnn_96_pred1000"}
+{"params": 11177025, "macs": 148859904, "mflops": 297.719808, "file_mb": 44.783563, "project_name": "resnet18_complexity"}
+{"ms_per_image": 4.260641666769516, "project_name": "resnet18_latency"}
+{"predictions": 1000, "project_name": "resnet18_pred1000"}
+{"params": 1518881, "macs": 5983288, "mflops": 11.966576, "file_mb": 6.199829, "project_name": "mobilenet_v3_small_complexity"}
+{"ms_per_image": 23.162338899661943, "project_name": "mobilenet_v3_small_latency"}
+{"predictions": 1000, "project_name": "mobilenet_v3_small_pred1000"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"best_val_mae": 13.681570972681179, "epochs_ran": 6, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_v2_64.pt", "project_name": "own_cnn_v2_64_train"}
+{"n": 1341, "MAE": 13.838424134624484, "RMSE": 18.588437031228327, "R2": 0.5317917166033508, "MedianAE": 10.633785009384155, "bias": -3.8696727216143736, "MAE_gender": {"F": 13.198925391153898, "M": 14.422274627949983}, "MAE_era": {"<1930": 20.22440916943608, "1930-1960": 9.911343750049328, "1960-1990": 11.016629871200113, "1990+": 20.65739819164886}, "split_md5": "6afe19c57dc7451c68db2de05f8da7ce", "project_name": "own_cnn_v2_64_test"}
+{"best_val_mae": 14.030603358239002, "epochs_ran": 6, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_v2_96.pt", "project_name": "own_cnn_v2_96_train"}
+{"n": 1341, "MAE": 13.924144563908945, "RMSE": 18.416705364257353, "R2": 0.5404029588936085, "MedianAE": 10.830045461654663, "bias": -3.8740520242776646, "MAE_gender": {"F": 13.166310852707829, "M": 14.616032688258038}, "MAE_era": {"<1930": 22.490498488750852, "1930-1960": 9.47987679695261, "1960-1990": 11.177405616816353, "1990+": 20.64413061356822}, "split_md5": "6afe19c57dc7451c68db2de05f8da7ce", "project_name": "own_cnn_v2_96_test"}
+{"params": 0, "macs": 0, "mflops": 0.0, "file_mb": 0.0, "project_name": "baseline_complexity"}
+{"ms_per_image": 7.229098991956562e-05, "sink": 1967970.6814580122, "project_name": "baseline_latency"}
+{"predictions": 1000, "sink": 1967970.6814580122, "project_name": "baseline_pred1000"}
+{"params": 116233, "macs": 96993408, "mflops": 193.986816, "file_mb": 0.490323, "project_name": "own_cnn_v2_64_complexity"}
+{"ms_per_image": 1.375952766587337, "project_name": "own_cnn_v2_64_latency"}
+{"predictions": 1000, "project_name": "own_cnn_v2_64_pred1000"}
+{"params": 116233, "macs": 218235008, "mflops": 436.470016, "file_mb": 0.490323, "project_name": "own_cnn_v2_96_complexity"}
+{"ms_per_image": 3.7562027665747637, "project_name": "own_cnn_v2_96_latency"}
+{"predictions": 1000, "project_name": "own_cnn_v2_96_pred1000"}
+{"params": 11177025, "macs": 148859904, "mflops": 297.719808, "file_mb": 44.783563, "project_name": "resnet18_complexity"}
+{"ms_per_image": 4.133963900191399, "project_name": "resnet18_latency"}
+{"predictions": 1000, "project_name": "resnet18_pred1000"}
+{"params": 1518881, "macs": 5983288, "mflops": 11.966576, "file_mb": 6.199829, "project_name": "mobilenet_v3_small_complexity"}
+{"ms_per_image": 22.643795833573677, "project_name": "mobilenet_v3_small_latency"}
+{"predictions": 1000, "project_name": "mobilenet_v3_small_pred1000"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"n": 276, "yearbooks": 60, "year_range": [1930, 2009], "split_sha256": "8264afdd2b64d7d5882822b9c7605108c1cfc1bf3d0dff720784fbe3e065bfff", "test_csv": "/Users/hs/Desktop/YearBook/yearbook_work/cache/fresh_yearbook_test_v1.csv", "project_name": "fresh_holdout_prepare_v1"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"n": 1349, "MAE": 13.681570972681179, "RMSE": 17.42781853244821, "R2": 0.5773726315847377, "bias": -0.9454174528493539, "MAE_gender": {"F": 13.844477285923393, "M": 13.512010392483532}, "MAE_era": {"<1930": 23.042581891907112, "1930-1960": 10.399772455035366, "1960-1990": 11.511216845185245, "1990+": 17.563471706114083}, "project_name": "tuning_v1_current_v2_val"}
+{"best_val_mae": 12.690124275525957, "epochs_ran": 10, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt", "project_name": "own_cnn_tune_lr7e-4_e10_train"}
+{"n": 1349, "MAE": 12.690124275525957, "RMSE": 16.174618872620773, "R2": 0.6359679081300496, "bias": 0.30428326387839283, "MAE_gender": {"F": 13.005062984010248, "M": 12.362321202247298}, "MAE_era": {"<1930": 22.013467900987184, "1930-1960": 10.129594348813463, "1960-1990": 10.845628830598447, "1990+": 15.152566990005635}, "project_name": "own_cnn_tune_lr7e-4_e10_val"}
+{"best_val_mae": 13.023695195462414, "epochs_ran": 10, "ckpt": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_tune_lr5e-4_e10.pt", "project_name": "own_cnn_tune_lr5e-4_e10_train"}
+{"n": 1349, "MAE": 13.023695195462414, "RMSE": 16.537815788902908, "R2": 0.619435863086188, "bias": -0.8643844982455888, "MAE_gender": {"F": 13.16775480528947, "M": 12.873751153766477}, "MAE_era": {"<1930": 20.41538870068533, "1930-1960": 10.357517517802268, "1960-1990": 11.221814225716303, "1990+": 16.319060201956848}, "project_name": "own_cnn_tune_lr5e-4_e10_val"}
+{"n": 276, "MAE": 9.546041131667469, "RMSE": 12.050284757884713, "R2": 0.528391206871893, "MedianAE": 7.998974919319153, "bias": -0.02152122298012609, "MAE_gender": {"F": 9.345444299233188, "M": 9.81069409546732}, "MAE_era": {"<1930": 21.415884912014008, "1930-1960": 8.443944845348597, "1960-1990": 9.302138323846616, "1990+": 13.836638689041138}, "test_fingerprint": "8264afdd2b64d7d5882822b9c7605108c1cfc1bf3d0dff720784fbe3e065bfff", "project_name": "fresh_yearbook_test_v1_own_cnn_tune_lr7e-4_e10"}
+{"n": 276, "MAE": 13.687142561841101, "RMSE": 17.796224193933252, "R2": -0.02859166286045478, "MedianAE": 12.029318541996872, "bias": 2.967058269597331, "MAE_gender": {"F": 12.888171641414392, "M": 14.741247053496508}, "MAE_era": {"1930-1960": 20.657550144871816, "1960-1990": 5.623821836683635, "1990+": 35.10931854199687}, "test_fingerprint": "8264afdd2b64d7d5882822b9c7605108c1cfc1bf3d0dff720784fbe3e065bfff", "project_name": "fresh_yearbook_test_v1_mean_baseline"}
+{"n": 276, "MAE": 19.532232389501903, "RMSE": 26.849954777355617, "R2": -1.341393409170983, "MedianAE": 14.914354026317596, "bias": 3.5090239436730095, "MAE_gender": {"F": 21.208727659313542, "M": 17.32038568899411}, "MAE_era": {"<1930": 31.502032577991486, "1930-1960": 21.388298274949193, "1960-1990": 18.456212844503554, "1990+": 17.51076220035553}, "test_fingerprint": "8264afdd2b64d7d5882822b9c7605108c1cfc1bf3d0dff720784fbe3e065bfff", "project_name": "fresh_yearbook_test_v1_resnet18"}
+{"n": 276, "MAE": 27.929623606736246, "RMSE": 36.94345981933692, "R2": -3.4326394291940527, "MedianAE": 20.670554146170616, "bias": -5.087977816553219, "MAE_gender": {"F": 29.92946241198072, "M": 25.291180813262443}, "MAE_era": {"<1930": 16.966175258159637, "1930-1960": 22.421054718084633, "1960-1990": 29.849113547096128, "1990+": 38.72764310359955}, "test_fingerprint": "8264afdd2b64d7d5882822b9c7605108c1cfc1bf3d0dff720784fbe3e065bfff", "project_name": "fresh_yearbook_test_v1_mobilenet_v3_small"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"n": 1341, "MAE": 12.780656686415208, "RMSE": 16.989380825046275, "R2": 0.608881420994233, "MedianAE": 9.987592577934265, "bias": -2.1546008544380233, "MAE_gender": {"F": 12.36756123601226, "M": 13.157805171804489}, "MAE_era": {"<1930": 20.81360242761744, "1930-1960": 9.675438043577918, "1960-1990": 10.381745177156786, "1990+": 17.502973782461744}, "split_md5": "6afe19c57dc7451c68db2de05f8da7ce", "checkpoint_sha256": "b374ca8c3787b106fae312e8943f8a537d4b8a01eb083750a19d79e0ca8f823e", "checkpoint": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt", "selection_metric": "validation MAE", "selected_by_validation": "own_cnn_tune_lr7e-4_e10", "project_name": "own_cnn_tune_lr7e-4_e10_locked_test_v1"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"params": 116233, "macs": 213479488, "thop_macs": 218235008, "mflops": 426.958976, "img_size": 96, "project_name": "own_cnn_v2_96_layer_table"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"params": 116233, "macs": 213479488, "thop_macs": 218235008, "mflops": 426.958976, "img_size": 96, "project_name": "own_cnn_v2_96_layer_table"}
+{"params": 116233, "macs": 96993408, "mflops": 193.986816, "file_mb": 0.491127, "project_name": "own_cnn_tune_lr7e-4_e10_locked_test_v1_complexity"}
+{"ms_per_image": 1.4179027668433264, "project_name": "own_cnn_tune_lr7e-4_e10_locked_test_v1_latency"}
+{"predictions": 1000, "project_name": "own_cnn_tune_lr7e-4_e10_locked_test_v1_pred1000"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"params": 116233, "macs": 213479488, "thop_macs": 218235008, "mflops": 426.958976, "img_size": 96, "project_name": "own_cnn_v2_96_layer_table"}
+{"params": 0, "macs": 0, "mflops": 0.0, "file_mb": 0.0, "project_name": "baseline_complexity"}
+{"ms_per_image": 3.012499655596912e-05, "sink": 1967970.6814580122, "project_name": "baseline_latency"}
+{"predictions": 1000, "sink": 1967970.6814580122, "project_name": "baseline_pred1000"}
+{"params": 116233, "macs": 96993408, "mflops": 193.986816, "file_mb": 0.490323, "project_name": "own_cnn_v2_64_complexity"}
+{"ms_per_image": 1.4511319333299375, "project_name": "own_cnn_v2_64_latency"}
+{"predictions": 1000, "project_name": "own_cnn_v2_64_pred1000"}
+{"params": 116233, "macs": 218235008, "mflops": 436.470016, "file_mb": 0.490323, "project_name": "own_cnn_v2_96_complexity"}
+{"ms_per_image": 2.7481777666253038, "project_name": "own_cnn_v2_96_latency"}
+{"predictions": 1000, "project_name": "own_cnn_v2_96_pred1000"}
+{"params": 11177025, "macs": 148859904, "mflops": 297.719808, "file_mb": 44.783563, "project_name": "resnet18_complexity"}
+{"ms_per_image": 4.403590266883839, "project_name": "resnet18_latency"}
+{"predictions": 1000, "project_name": "resnet18_pred1000"}
+{"params": 1518881, "macs": 5983288, "mflops": 11.966576, "file_mb": 6.199829, "project_name": "mobilenet_v3_small_complexity"}
+{"ms_per_image": 24.065575000228513, "project_name": "mobilenet_v3_small_latency"}
+{"predictions": 1000, "project_name": "mobilenet_v3_small_pred1000"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"params": 116233, "macs": 213479488, "thop_macs": 218235008, "mflops": 426.958976, "img_size": 96, "project_name": "own_cnn_v2_96_layer_table"}
+{"params": 0, "macs": 0, "mflops": 0.0, "file_mb": 0.0, "project_name": "baseline_complexity"}
+{"ms_per_image": 3.079199814237654e-05, "sink": 1967970.6814580122, "project_name": "baseline_latency"}
+{"predictions": 1000, "sink": 1967970.6814580122, "project_name": "baseline_pred1000"}
+{"params": 116233, "macs": 96993408, "mflops": 193.986816, "file_mb": 0.490323, "project_name": "own_cnn_v2_64_complexity"}
+{"ms_per_image": 1.5615402667511564, "project_name": "own_cnn_v2_64_latency"}
+{"predictions": 1000, "project_name": "own_cnn_v2_64_pred1000"}
+{"params": 116233, "macs": 218235008, "mflops": 436.470016, "file_mb": 0.490323, "project_name": "own_cnn_v2_96_complexity"}
+{"ms_per_image": 3.0255360999338636, "project_name": "own_cnn_v2_96_latency"}
+{"predictions": 1000, "project_name": "own_cnn_v2_96_pred1000"}
+{"params": 11177025, "macs": 148859904, "mflops": 297.719808, "file_mb": 44.783563, "project_name": "resnet18_complexity"}
+{"ms_per_image": 4.427680566732306, "project_name": "resnet18_latency"}
+{"predictions": 1000, "project_name": "resnet18_pred1000"}
+{"params": 1518881, "macs": 5983288, "mflops": 11.966576, "file_mb": 6.199829, "project_name": "mobilenet_v3_small_complexity"}
+{"ms_per_image": 23.1239458337465, "project_name": "mobilenet_v3_small_latency"}
+{"predictions": 1000, "project_name": "mobilenet_v3_small_pred1000"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"params": 116233, "macs": 213479488, "thop_macs": 218235008, "mflops": 426.958976, "img_size": 96, "project_name": "own_cnn_v2_96_layer_table"}
+{"reused": true, "n": 9000, "n_exact": 0, "n_mirror": 0, "project_name": "data_prepare"}
+{"params": 116233, "macs": 94879808, "thop_macs": 96993408, "mflops": 189.759616, "img_size": 64, "project_name": "own_cnn_v2_64_layer_table"}
+{"params": 116233, "macs": 213479488, "thop_macs": 218235008, "mflops": 426.958976, "img_size": 96, "project_name": "own_cnn_v2_96_layer_table"}

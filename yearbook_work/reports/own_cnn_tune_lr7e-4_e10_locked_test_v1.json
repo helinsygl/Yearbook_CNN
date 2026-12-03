@@ -1,0 +1,24 @@
+{
+  "n": 1341,
+  "MAE": 12.780656686415208,
+  "RMSE": 16.989380825046275,
+  "R2": 0.608881420994233,
+  "MedianAE": 9.987592577934265,
+  "bias": -2.1546008544380233,
+  "MAE_gender": {
+    "F": 12.36756123601226,
+    "M": 13.157805171804489
+  },
+  "MAE_era": {
+    "<1930": 20.81360242761744,
+    "1930-1960": 9.675438043577918,
+    "1960-1990": 10.381745177156786,
+    "1990+": 17.502973782461744
+  },
+  "split_md5": "6afe19c57dc7451c68db2de05f8da7ce",
+  "checkpoint_sha256": "b374ca8c3787b106fae312e8943f8a537d4b8a01eb083750a19d79e0ca8f823e",
+  "checkpoint": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt",
+  "selection_metric": "validation MAE",
+  "selected_by_validation": "own_cnn_tune_lr7e-4_e10",
+  "project_name": "own_cnn_tune_lr7e-4_e10_locked_test_v1"
+}

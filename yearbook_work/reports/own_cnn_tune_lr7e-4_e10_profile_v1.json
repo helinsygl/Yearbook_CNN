@@ -1,0 +1,10 @@
+{
+  "params": 116233,
+  "macs": 96993408,
+  "mflops": 193.986816,
+  "file_mb": 0.491127,
+  "project_name": "own_cnn_tune_lr7e-4_e10_locked_test_v1_latency",
+  "ms_per_image": 1.4179027668433264,
+  "checkpoint_sha256": "b374ca8c3787b106fae312e8943f8a537d4b8a01eb083750a19d79e0ca8f823e",
+  "profile_input": "one 64x64 grayscale image"
+}

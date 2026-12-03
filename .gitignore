@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local dataset and generated image caches are large and can be rebuilt.
+/faces_aligned_small_mirrored_co_aligned_cropped_cleaned/
+/yearbook_work/cache/
+
+# Keep only the selected final from-scratch model; omit pretrained/old checkpoints.
+/yearbook_work/checkpoints/*
+!/yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt
+
+# CodeCarbon CSVs may contain precise host geolocation; do not publish them.
+/yearbook_work/logs/emissions*.csv
+
+# Review bundles are generated artifacts; commit source, reports and CSV results instead.
+*.zip
+/yearbook_work/requirements.txt

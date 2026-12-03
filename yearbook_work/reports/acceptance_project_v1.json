@@ -1,0 +1,14 @@
+{
+  "split": "original fixed yearbook-group test split",
+  "test_fingerprint": "6afe19c57dc7451c68db2de05f8da7ce",
+  "selected_checkpoint": "/Users/hs/Desktop/YearBook/yearbook_work/checkpoints/own_cnn_tune_lr7e-4_e10.pt",
+  "selection_metric": "validation MAE",
+  "own_MAE": 12.780656686415208,
+  "mean_baseline_MAE": 23.312383076234003,
+  "baseline_limit": 13.987429845740401,
+  "baseline_rule_pass": true,
+  "best_standard_MAE": 24.61430819877642,
+  "standard_limit": 28.306454428592883,
+  "standard_rule_pass": true,
+  "overall_pass": true
+}
