@@ -332,10 +332,12 @@ Generated files are stored in `yearbook_work/`:
 - `reports/`: metric JSON files and 64/96px per-layer CSVs
 - `group_metrics_project_v1.csv`: fixed-test gender/era MAE by model, generated from saved metric reports
 - `validate_project.py`: consistency checks for acceptance results, checkpoint fingerprints, emissions ledgers, and review ZIP
-- `results.csv`: base-pipeline comparison output; it does not include the final
-  validation-selected own-CNN and full-fine-tuning standard-model comparison
-- `results_project_v1.csv`: **current** fixed-test comparison including all
-  validation-selected models
+- `results.csv`: **current submission table** with the fixed-test comparison
+  for all six configurations, including the validation-selected own CNN and
+  full-fine-tuning standard models
+- `results_project_v1.csv`: versioned copy of the same current comparison used
+  by the project validator; running the base pipeline can regenerate
+  `results.csv` with only its base-pipeline rows
 - `mae_vs_co2_project_v1.png`: **current main comparison plot**; use this for
   the final fixed-test comparison
 - `mae_vs_co2_base_pipeline_legacy.png`: **LEGACY** base-pipeline plot; it
